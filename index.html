@@ -1,0 +1,324 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="UPEIS Monitor electricity data entry for prepaid and postpaid facilities." />
+  <title>UPEIS Monitor | Electricity Records</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brand-mark">U</span>
+      <div>
+        <strong>UPEIS</strong>
+        <small>MONITOR</small>
+      </div>
+    </div>
+
+    <nav aria-label="Main navigation">
+      <a class="nav-link active" href="#overview">▦ <span>Overview</span></a>
+      <a class="nav-link" href="#entry">＋ <span>Data entry</span></a>
+      <a class="nav-link" href="#records">▤ <span>Energy records</span></a>
+    </nav>
+
+    <div class="sidebar-note">
+      <span class="status-dot"></span> Local prototype
+      <br />
+      <small>Data saved in this browser</small>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">ENERGY MANAGEMENT</p>
+        <h1>Electricity monitoring</h1>
+        <p class="muted">Capture prepaid tokens and postpaid bills in one place.</p>
+      </div>
+      <div class="topbar-tag">UPEIS <span>●</span> MVP</div>
+    </header>
+
+    <section id="overview" class="stats-grid" aria-label="Electricity summary">
+      <article class="stat-card">
+        <div class="stat-icon blue">KSh</div>
+        <div>
+          <p>Total recorded spending</p>
+          <h2 id="totalSpend">KSh 0.00</h2>
+          <small>Across saved electricity entries</small>
+        </div>
+      </article>
+
+      <article class="stat-card">
+        <div class="stat-icon green">kWh</div>
+        <div>
+          <p>Recorded consumption</p>
+          <h2 id="totalConsumption">0 kWh</h2>
+          <small>Only measured consumption is counted</small>
+        </div>
+      </article>
+
+      <article class="stat-card">
+        <div class="stat-icon amber">↗</div>
+        <div>
+          <p>Units purchased</p>
+          <h2 id="totalPurchased">0 kWh</h2>
+          <small>Prepaid token units</small>
+        </div>
+      </article>
+
+      <article class="stat-card">
+        <div class="stat-icon violet">▤</div>
+        <div>
+          <p>Saved entries</p>
+          <h2 id="entryCount">0</h2>
+          <small>Prepaid and postpaid combined</small>
+        </div>
+      </article>
+    </section>
+
+    <section id="entry" class="panel entry-panel">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">NEW RECORD</p>
+          <h2>Add electricity data</h2>
+          <p class="muted">Choose the billing method used by this facility.</p>
+        </div>
+      </div>
+
+      <div class="type-switch" role="group" aria-label="Electricity billing type">
+        <button type="button" class="type-button selected"
+          data-type="prepaid" aria-pressed="true">
+          <span class="type-symbol">▣</span>
+          <span>
+            <strong>Prepaid</strong>
+            <small>KPLC token / CIU</small>
+          </span>
+        </button>
+
+        <button type="button" class="type-button"
+          data-type="postpaid" aria-pressed="false">
+          <span class="type-symbol">▤</span>
+          <span>
+            <strong>Postpaid</strong>
+            <small>KPLC electricity bill</small>
+          </span>
+        </button>
+      </div>
+
+      <form id="electricityForm" novalidate>
+        <input type="hidden" id="billingType" value="prepaid" />
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="facilityName">
+              Facility name <span class="required">*</span>
+            </label>
+            <input id="facilityName" name="facilityName"
+              placeholder="e.g. Sunrise Hotel" required maxlength="80" />
+          </div>
+
+          <div class="field">
+            <label for="facilityType">
+              Facility category <span class="required">*</span>
+            </label>
+            <select id="facilityType" name="facilityType" required>
+              <option value="Hotel">Hotel</option>
+              <option value="School">School / College</option>
+              <option value="Other">Other commercial facility</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="recordDate" id="dateLabel">
+              Token purchase date <span class="required">*</span>
+            </label>
+            <input id="recordDate" name="recordDate" type="date" required />
+          </div>
+
+          <div class="field">
+            <label for="meterReference">
+              Meter / account reference <span class="optional">Optional</span>
+            </label>
+            <input id="meterReference" name="meterReference"
+              placeholder="Meter number or account reference" maxlength="60" />
+          </div>
+        </div>
+
+        <div id="prepaidFields" class="billing-fields">
+          <div class="field-section-title">
+            <span class="section-number">01</span>
+            <div>
+              <strong>Prepaid token details</strong>
+              <small>Enter the details shown on the KPLC token purchase.</small>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="prepaidAmount">
+                Amount paid (KSh) <span class="required">*</span>
+              </label>
+              <input id="prepaidAmount" type="number" min="0.01"
+                step="0.01" placeholder="e.g. 5000" />
+            </div>
+
+            <div class="field">
+              <label for="unitsPurchased">
+                Units purchased (kWh) <span class="required">*</span>
+              </label>
+              <input id="unitsPurchased" type="number" min="0.001"
+                step="0.001" placeholder="e.g. 125.5" />
+            </div>
+
+            <div class="field">
+              <label for="previousBalance">
+                Previous remaining balance (kWh)
+                <span class="optional">Optional</span>
+              </label>
+              <input id="previousBalance" type="number" min="0"
+                step="0.001" placeholder="Balance before this token" />
+            </div>
+
+            <div class="field">
+              <label for="currentBalance">
+                Current remaining balance (kWh)
+                <span class="optional">Optional</span>
+              </label>
+              <input id="currentBalance" type="number" min="0"
+                step="0.001" placeholder="Balance after usage" />
+            </div>
+          </div>
+
+          <p class="helper-note">
+            If both balance fields are entered, UPEIS estimates consumption
+            as previous balance + units purchased − current balance.
+            Otherwise, only units purchased are recorded.
+          </p>
+        </div>
+
+        <div id="postpaidFields" class="billing-fields hidden" aria-hidden="true">
+          <div class="field-section-title">
+            <span class="section-number">01</span>
+            <div>
+              <strong>Postpaid bill details</strong>
+              <small>Enter the units and amount shown on the KPLC bill.</small>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="periodStart">
+                Billing period start <span class="required">*</span>
+              </label>
+              <input id="periodStart" type="date" />
+            </div>
+
+            <div class="field">
+              <label for="periodEnd">
+                Billing period end <span class="required">*</span>
+              </label>
+              <input id="periodEnd" type="date" />
+            </div>
+
+            <div class="field">
+              <label for="postpaidUnits">
+                Units consumed (kWh) <span class="required">*</span>
+              </label>
+              <input id="postpaidUnits" type="number" min="0.001"
+                step="0.001" placeholder="e.g. 1250" />
+            </div>
+
+            <div class="field">
+              <label for="postpaidAmount">
+                Total bill amount (KSh) <span class="required">*</span>
+              </label>
+              <input id="postpaidAmount" type="number" min="0.01"
+                step="0.01" placeholder="e.g. 24500" />
+            </div>
+
+            <div class="field full-width">
+              <label for="billReference">
+                Bill reference <span class="optional">Optional</span>
+              </label>
+              <input id="billReference"
+                placeholder="Enter KPLC bill reference" maxlength="80" />
+            </div>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <p id="formMessage" class="form-message"
+            role="status" aria-live="polite"></p>
+          <button class="primary-button" type="submit">
+            ＋ Save electricity record
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <section id="records" class="panel records-panel">
+      <div class="records-heading">
+        <div>
+          <p class="eyebrow">RECORD HISTORY</p>
+          <h2>Electricity records</h2>
+          <p class="muted">
+            All prepaid and postpaid entries are shown together.
+          </p>
+        </div>
+
+        <div class="filter-wrap">
+          <label class="sr-only" for="recordFilter">Filter records</label>
+          <select id="recordFilter">
+            <option value="all">All billing types</option>
+            <option value="prepaid">Prepaid only</option>
+            <option value="postpaid">Postpaid only</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Date / period</th>
+              <th>Facility</th>
+              <th>Billing type</th>
+              <th>Units (kWh)</th>
+              <th>Amount (KSh)</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="recordsBody">
+            <tr class="empty-row">
+              <td colspan="6">
+                <div class="empty-state">
+                  <span>▤</span>
+                  <strong>No electricity records yet</strong>
+                  <small>
+                    Your saved prepaid and postpaid entries will appear here.
+                  </small>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="storage-note">
+        Records are stored locally in this browser on this device.
+        This prototype does not connect directly to KPLC meters or CIUs.
+      </p>
+    </section>
+
+    <footer>
+      UPEIS Monitor <span>•</span>
+      Adaptive energy monitoring, one record at a time.
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
