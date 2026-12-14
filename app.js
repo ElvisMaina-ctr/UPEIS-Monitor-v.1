@@ -1,4 +1,4 @@
-// app.js — UPEIS Monitor Controller
+/ app.js — UPEIS Monitor Controller
 
 const STORAGE_KEY = 'upeis_records_v1';
 let records = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
