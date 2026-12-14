@@ -759,4 +759,85 @@ footer span {
   .full-width {
     grid-column: auto;
   }
+  /* =========================================================
+   PRINT / PDF MANAGEMENT REPORT STYLING
+   ========================================================= */
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 14mm;
+  }
+
+  body {
+    background: #fff !important;
+    color: #000 !important;
+    font-size: 11px;
+  }
+
+  /* Hide interactive UI elements */
+  .sidebar,
+  .topbar-actions,
+  #entry,
+  .records-toolbar,
+  .panel-actions,
+  th:last-child,
+  td:last-child {
+    display: none !important;
+  }
+
+  /* Expand main content full width */
+  .main-content {
+    margin-left: 0 !important;
+    padding: 0 !important;
+    max-width: 100% !important;
+  }
+
+  .topbar {
+    border-bottom: 2px solid #15243b;
+    padding-bottom: 10px;
+    margin-bottom: 16px;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .stat-card,
+  .panel,
+  .intel-metric,
+  .chart-card,
+  .insight-item {
+    box-shadow: none !important;
+    border: 1px solid #cbd5e1 !important;
+    break-inside: avoid;
+  }
+
+  .panel {
+    padding: 14px 16px;
+    margin-bottom: 14px;
+  }
+
+  /* Ensure bar fills and status pills render colors in PDF */
+  .chart-fill,
+  .type-pill,
+  .runway-pill,
+  .insight-item,
+  .stat-icon {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  table {
+    min-width: 0 !important;
+    width: 100%;
+  }
+
+  th,
+  td {
+    padding: 7px 8px;
+    font-size: 10.5px;
+  }
 }
