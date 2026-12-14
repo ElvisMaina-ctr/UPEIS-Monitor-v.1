@@ -328,4 +328,159 @@ document.getElementById('loadDemoBtn').addEventListener('click', () => {
       consumption: 155,
       remainingBalance: 24.5
     },
-    {
+    {id: 102,
+facility: 'Block A Main Meter',
+billingType: 'prepaid',
+date: daysAgo(11),
+amount: 4200,
+consumption: 150,
+remainingBalance: 162
+},
+{
+id: 103,
+facility: 'Cold Storage Wing',
+billingType: 'postpaid',
+date: daysAgo(2),
+amount: 48600,
+consumption: 1620,
+remainingBalance: null
+},
+{
+id: 104,
+facility: 'Cold Storage Wing',
+billingType: 'postpaid',
+date: daysAgo(32),
+amount: 29400,
+consumption: 1180,
+remainingBalance: null
+},
+{
+id: 105,
+facility: 'Admin & ICT Block',
+billingType: 'prepaid',
+date: daysAgo(2),
+amount: 6100,
+consumption: 215,
+remainingBalance: 140
+},
+{
+id: 106,
+facility: 'Admin & ICT Block',
+billingType: 'prepaid',
+date: daysAgo(17),
+amount: 5900,
+consumption: 210,
+remainingBalance: 195
+}
+];
+saveAndRender();
+});
+// Export CSV
+document.getElementById('exportCsvBtn').addEventListener('click', () => {
+if (records.length === 0) {
+alert('No records available to export.');
+return;
+}
+const headers = [
+'Date',
+'Facility',
+'Billing Type',
+'Consumption (kWh)',
+'Remaining Balance (kWh)',
+'Amount (KSh)',
+'Effective Rate (KSh/kWh)'
+];
+const rows = records.map((r) => {
+const rate = r.consumption > 0 ? (r.amount / r.consumption).toFixed(2) : '';
+return [
+r.date,
+"${String(r.facility).replace(/"/g, '""')}",
+r.billingType,
+r.consumption || 0,
+Number.isFinite(r.remainingBalance) ? r.remainingBalance : '',
+r.amount.toFixed(2),
+rate
+].join(',');
+});
+const csvContent = [headers.join(','), ...rows].join('\n');
+const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+const url = URL.createObjectURL(blob);
+const link = document.createElement('a');
+link.href = url;
+link.download = upeis-records-${new Date().toISOString().slice(0, 10)}.csv;
+link.click();
+URL.revokeObjectURL(url);
+});
+// Backup JSON
+document.getElementById('backupJsonBtn').addEventListener('click', () => {
+if (records.length === 0) {
+alert('No records available to back up.');
+return;
+}
+const payload = {
+app: 'UPEIS Monitor',
+exportedAt: new Date().toISOString(),
+records
+};
+const blob = new Blob([JSON.stringify(payload, null, 2)], {
+type: 'application/json'
+});
+const url = URL.createObjectURL(blob);
+const link = document.createElement('a');
+link.href = url;
+link.download = upeis-backup-${new Date().toISOString().slice(0, 10)}.json;
+link.click();
+URL.revokeObjectURL(url);
+});
+// Restore JSON
+document.getElementById('restoreJsonInput').addEventListener('change', (e) => {
+const file = e.target.files?.[0];
+if (!file) return;
+const reader = new FileReader();
+reader.onload = (event) => {
+try {
+const parsed = JSON.parse(event.target.result);
+const imported = Array.isArray(parsed) ? parsed : parsed.records;
+if (!Array.isArray(imported)) {
+throw new Error('Invalid UPEIS backup format.');
+}
+const valid = imported.filter(
+(r) =>
+r &&
+typeof r.facility === 'string' &&
+typeof r.date === 'string' &&
+Number.isFinite(Number(r.amount))
+);
+if (valid.length === 0) {
+alert('No valid electricity records found in that JSON file.');
+return;
+}
+if (
+records.length === 0 ||
+confirm(Restore ${valid.length} record(s) from backup? This will replace current browser data.)
+) {
+records = valid.map((r) => ({
+id: r.id || Date.now() + Math.random(),
+facility: r.facility.trim(),
+billingType: r.billingType === 'postpaid' ? 'postpaid' : 'prepaid',
+date: r.date,
+amount: Number(r.amount) || 0,
+consumption: Number(r.consumption) || 0,
+remainingBalance:
+r.remainingBalance === null ||
+r.remainingBalance === undefined ||
+r.remainingBalance === ''
+? null
+: Number(r.remainingBalance)
+}));
+saveAndRender();
+}
+} catch (err) {
+alert('Could not restore backup: invalid JSON file.');
+} finally {
+e.target.value = '';
+}
+};
+reader.readAsText(file);
+});
+render();
