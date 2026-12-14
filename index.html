@@ -1,4 +1,4 @@
-!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -19,6 +19,7 @@
 
     <nav aria-label="Main navigation">
       <a class="nav-link active" href="#overview">▦ <span>Overview</span></a>
+      <a class="nav-link" href="#intelligence">✦ <span>Intelligence</span></a>
       <a class="nav-link" href="#entry">＋ <span>Data entry</span></a>
       <a class="nav-link" href="#records">▤ <span>Energy records</span></a>
     </nav>
@@ -37,7 +38,11 @@
         <h1>Electricity monitoring</h1>
         <p class="muted">Capture prepaid tokens and postpaid bills in one place.</p>
       </div>
-      <div class="topbar-tag">UPEIS <span>●</span> MVP</div>
+      <div class="topbar-actions">
+        <button type="button" id="printReportBtn" class="btn-outline" onclick="window.print()">Print / PDF</button>
+        <button type="button" id="loadDemoBtn" class="btn-outline">Load demo data</button>
+        <div class="topbar-tag">UPEIS <span>●</span> MVP</div>
+      </div>
     </header>
 
     <section id="overview" class="stats-grid" aria-label="Electricity summary">
@@ -61,4 +66,120 @@
 
       <article class="stat-card">
         <div class="stat-icon amber">↗</div>
-        
+        <div>
+          <p>Average cost per kWh</p>
+          <h2 id="avgCost">KSh 0.00</h2>
+          <small>Based on measured entries</small>
+        </div>
+      </article>
+    </section>
+
+    <section id="intelligence" class="panel" aria-label="Energy intelligence engine">
+      <div class="intel-header">
+        <div>
+          <h2>Intelligence engine</h2>
+          <p class="muted">Automated burn-rate forecasts, token runway, and anomaly detection.</p>
+        </div>
+        <span class="intel-badge">LIVE ANALYTICS</span>
+      </div>
+      <div id="intelligencePanel"></div>
+    </section>
+
+    <section id="entry" class="panel" aria-label="Electricity data entry">
+      <h2>Add electricity record</h2>
+      <form id="entryForm">
+        <div class="form-grid">
+          <label>
+            Facility / Meter
+            <input type="text" id="facility" name="facility" placeholder="e.g., Block A Main Meter" required />
+          </label>
+
+          <label>
+            Billing type
+            <select id="billingType" name="billingType">
+              <option value="prepaid">Prepaid token</option>
+              <option value="postpaid">Postpaid bill</option>
+            </select>
+          </label>
+
+          <label>
+            Date
+            <input type="date" id="date" name="date" required />
+          </label>
+
+          <label>
+            Amount (KSh)
+            <input type="number" id="amount" name="amount" step="0.01" min="0" placeholder="0.00" required />
+          </label>
+
+          <label>
+            Consumption (kWh)
+            <input type="number" id="consumption" name="consumption" step="0.01" min="0" placeholder="Units used or purchased" />
+          </label>
+
+          <label>
+            Remaining balance (kWh)
+            <input type="number" id="remainingBalance" name="remainingBalance" step="0.01" min="0" placeholder="Optional (for prepaid runway)" />
+          </label>
+        </div>
+
+        <button type="submit" class="btn-primary">Save record</button>
+      </form>
+    </section>
+
+    <section id="records" class="panel" aria-label="Saved energy records">
+      <div class="panel-header">
+        <div>
+          <h2>Energy records</h2>
+          <p class="muted" id="recordsCountLabel">Showing 0 records</p>
+        </div>
+        <div class="panel-actions">
+          <button type="button" id="exportCsvBtn" class="btn-outline">Export CSV</button>
+          <button type="button" id="backupJsonBtn" class="btn-outline">Backup JSON</button>
+          <label class="btn-outline file-upload-btn" for="restoreJsonInput">Restore JSON</label>
+          <input type="file" id="restoreJsonInput" accept=".json,application/json" hidden />
+          <button type="button" id="clearRecords" class="btn-secondary">Clear all</button>
+        </div>
+      </div>
+
+      <div class="records-toolbar">
+        <input
+          type="search"
+          id="searchFacility"
+          placeholder="Search facility name or date (YYYY-MM-DD)..."
+          aria-label="Search records"
+        />
+        <select id="filterBillingType" aria-label="Filter by billing type">
+          <option value="all">All billing types</option>
+          <option value="prepaid">Prepaid only</option>
+          <option value="postpaid">Postpaid only</option>
+        </select>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Facility</th>
+              <th>Type</th>
+              <th>Consumption (kWh)</th>
+              <th>Balance (kWh)</th>
+              <th>Amount (KSh)</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="recordsBody">
+            <tr>
+              <td colspan="7" class="empty-state">No electricity entries saved yet.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="intelligence.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
