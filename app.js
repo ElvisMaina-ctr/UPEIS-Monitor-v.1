@@ -328,7 +328,9 @@ document.getElementById('loadDemoBtn').addEventListener('click', () => {
       consumption: 155,
       remainingBalance: 24.5
     },
-    {id: 102,
+    {
+Tumia msimbo kwa uangalifu.
+id: 102,
 facility: 'Block A Main Meter',
 billingType: 'prepaid',
 date: daysAgo(11),
