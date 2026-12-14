@@ -395,3 +395,91 @@ document.getElementById('recordDate').value =
 setBillingType('prepaid');
 render();
 
+function renderIntelligence() {
+  const container = document.getElementById('intelligencePanel');
+  if (!container || typeof UPEISIntelligence === 'undefined') return;
+
+  const report = UPEISIntelligence.analyze(records);
+
+  const insightsHTML = report.insights
+    .map(
+      (item) => `
+      <div class="insight-item insight-${escapeHTML(item.severity)}">
+        <div class="insight-header">
+          <strong>${escapeHTML(item.title)}</strong>
+          <span class="insight-facility-tag">${escapeHTML(item.facility)}</span>
+        </div>
+        <p>${escapeHTML(item.detail)}</p>
+      </div>
+    `
+    )
+    .join('');
+
+  const facilitiesHTML = report.facilities
+    .map((f) => {
+      let runwayHTML = '—';
+      if (f.estimatedDaysRemaining !== null) {
+        const cls =
+          f.estimatedDaysRemaining <= 3
+            ? 'low'
+            : f.estimatedDaysRemaining <= 7
+            ? 'warn'
+            : '';
+        runwayHTML = `<span class="runway-pill ${cls}">~${f.estimatedDaysRemaining} days</span>`;
+      }
+
+      return `
+        <tr>
+          <td>
+            <span class="facility-name">${escapeHTML(f.facilityName)}</span>
+            <span class="subtext">${escapeHTML(f.facilityType)} · Meter: ${escapeHTML(f.meterReference)}</span>
+          </td>
+          <td>${f.avgRate ? `${money(f.avgRate)} / kWh` : '—'}</td>
+          <td>${f.dailyBurnKwh ? `${units(f.dailyBurnKwh)} / day` : '—'}</td>
+          <td>${runwayHTML}</td>
+          <td>${f.projected30DaySpend ? money(f.projected30DaySpend) : '—'}</td>
+        </tr>
+      `;
+    })
+    .join('');
+
+  container.innerHTML = `
+    <div class="intel-summary">
+      <div class="intel-metric">
+        <small>Effective Portfolio Tariff</small>
+        <h3>${report.portfolioRate > 0 ? `${money(report.portfolioRate)} / kWh` : '—'}</h3>
+      </div>
+      <div class="intel-metric">
+        <small>Projected 30-Day Spend</small>
+        <h3>${report.projectedMonthlySpend > 0 ? money(report.projectedMonthlySpend) : '—'}</h3>
+      </div>
+      <div class="intel-metric">
+        <small>Projected 30-Day Load</small>
+        <h3>${report.projectedMonthlyKwh > 0 ? units(report.projectedMonthlyKwh) : '—'}</h3>
+      </div>
+    </div>
+
+    <div class="insights-list">${insightsHTML}</div>
+
+    ${
+      report.facilities.length
+        ? `<div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Facility / Meter</th>
+                  <th>Avg Tariff</th>
+                  <th>Daily Burn</th>
+                  <th>Token Runway</th>
+                  <th>30-Day Forecast</th>
+                </tr>
+              </thead>
+              <tbody>${facilitiesHTML}</tbody>
+            </table>
+          </div>`
+        : ''
+    }
+  `;
+}
+
+
