@@ -1,49 +1,43 @@
 # UPEIS-Monitor-v.1
 
-# UPEIS Monitor — Electricity Records MVP
+# UPEIS Monitor — Energy Records & Intelligence Engine
 
-A lightweight, browser-based energy management prototype for tracking **prepaid electricity tokens** and **postpaid electricity bills** across facilities in Kenyan Shillings (KSh) and kilowatt-hours (kWh).
+A local-first web application for tracking facility electricity expenditure (KSh), consumption (kWh), and prepaid meter balances—paired with a built-in **Energy Intelligence Engine** for forecasting, runway estimation, and anomaly detection.
 
-## Features
+## Core Capabilities
 
-- **Summary Dashboard**: Automatically calculates total recorded spending (KSh), total measured consumption (kWh), and average cost per kWh.
-- **Prepaid & Postpaid Support**: Log both prepaid token purchases (with optional kWh units) and postpaid monthly bills.
-- **Local Persistence**: Saves all records directly in the browser using `localStorage`—no backend server or database setup required.
-- **Record Management**: View entries in a clean table, delete individual records, or clear all stored data.
-- **Responsive Design**: Adapts cleanly to desktop and mobile screens.
+- **Portfolio Overview**: Live totals for recorded spending (KSh), measured consumption (kWh), and effective cost per kWh.
+- **Energy Intelligence Engine (`intelligence.js`)**:
+  - **Daily Burn Rate**: Calculates `kWh/day` and `KSh/day` velocity per meter.
+  - **Prepaid Token Runway**: Estimates remaining days before meter depletion (`Remaining Balance ÷ Daily Burn`) with critical (`≤ 3 days`) and warning (`≤ 7 days`) alerts.
+  - **30-Day Load & Spend Forecasts**: Projects upcoming monthly expenditure and kWh demand per facility and across the portfolio.
+  - **Anomaly & Tariff Drift Detection**: Flags entries with `≥ 15%` tariff jumps (`KSh/kWh`) or `≥ 30%` consumption spikes above baseline.
+  - **Visual Facility Charts**: Comparative horizontal bar charts for projected 30-day spend and daily kWh burn.
+- **Records Management**: Search by facility name or date, filter by prepaid/postpaid billing type, and inspect remaining meter balances.
+- **Data Portability & Reporting**:
+  - **Export CSV**: Download spreadsheet-ready records including calculated `KSh/kWh` rates.
+  - **Backup & Restore JSON**: Export or import full browser datasets across devices.
+  - **Print / Save PDF**: Clean management report layout via browser print (`Ctrl + P` / `Cmd + P`).
+  - **One-Click Demo Data**: Populate sample facility meters to test forecasts and alerts immediately.
 
-## Project Structure
+## File Structure
 
-### Single-File Prototype
 ```text
-upeis-monitor/
-├── index.html      # Complete app (HTML, CSS, and JavaScript in one file)
-└── README.md       # Project documentation
+UPEIS-Monitor-v.1/
+├── index.html         # Dashboard layout, summary cards, intelligence panel, and entry form
+├── style.css          # Theme tokens, responsive grid, chart bars, and @media print rules
+├── intelligence.js    # Time-series analytics, runway math, and anomaly detection engine
+├── app.js             # UI rendering, search/filter, CSV/JSON handlers, and localStorage
+├── README.md          # Project documentation
+└── LICENSE            # MIT License
 ```
 
-*(If separated into modular files)*
-```text
-upeis-monitor/
-├── index.html      # Page structure and layout
-├── style.css       # Styling and responsive grid rules
-├── app.js          # Form handling, calculations, and localStorage logic
-└── README.md       # Project documentation
-```
+## Quick Start
 
-## Getting Started
+1. Clone or download this repository.
+2. Open **`index.html`** directly in any modern browser (Chrome, Edge, Firefox, or Safari).
+3. Click **Load demo data** in the top bar to preview analytics right away, or log your own prepaid/postpaid entries under **Data entry**.
 
-1. Clone or download this folder to your computer.
-2. Double-click **`index.html`** to open it in any modern web browser (Chrome, Edge, Firefox, or Safari).
-3. Start adding prepaid or postpaid electricity entries under **Data entry**.
+## Privacy & Storage
 
-## Usage Notes
-
-- **Average Cost per kWh**: Only entries where consumption (`kWh > 0`) is entered are included in the average cost calculation so token purchases without unit readings do not skew the rate.
-- **Browser Storage**: Data is stored locally in the browser you use. Clearing browser site data or clicking **Clear all** will permanently remove saved records.
-
-## Roadmap (Planned Enhancements)
-
-- [ ] Export records to CSV / Excel
-- [ ] Filter records by facility, date range, or billing type
-- [ ] KPLC token number and meter number fields
-- [ ] Monthly spending and consumption charts
+All records are stored locally in your browser via `localStorage` (`upeis_records_v1`). No external server or internet connection is required after loading the files. Use **Backup JSON** regularly to keep an offline copy of your records.
