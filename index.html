@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -61,79 +61,4 @@
 
       <article class="stat-card">
         <div class="stat-icon amber">↗</div>
-        <div>
-          <p>Average cost per kWh</p>
-          <h2 id="avgCost">KSh 0.00</h2>
-          <small>Based on measured entries</small>
-        </div>
-      </article>
-    </section>
-
-    <section id="entry" class="panel" aria-label="Electricity data entry">
-      <h2>Add electricity record</h2>
-      <form id="entryForm">
-        <div class="form-grid">
-          <label>
-            Facility / Meter
-            <input type="text" id="facility" name="facility" placeholder="e.g., Block A Main Meter" required />
-          </label>
-
-          <label>
-            Billing type
-            <select id="billingType" name="billingType">
-              <option value="prepaid">Prepaid token</option>
-              <option value="postpaid">Postpaid bill</option>
-            </select>
-          </label>
-
-          <label>
-            Date
-            <input type="date" id="date" name="date" required />
-          </label>
-
-          <label>
-            Amount (KSh)
-            <input type="number" id="amount" name="amount" step="0.01" min="0" placeholder="0.00" required />
-          </label>
-
-          <label>
-            Consumption (kWh)
-            <input type="number" id="consumption" name="consumption" step="0.01" min="0" placeholder="Optional for token purchase" />
-          </label>
-        </div>
-
-        <button type="submit" class="btn-primary">Save record</button>
-      </form>
-    </section>
-
-    <section id="records" class="panel" aria-label="Saved energy records">
-      <div class="panel-header">
-        <h2>Energy records</h2>
-        <button type="button" id="clearRecords" class="btn-secondary">Clear all</button>
-      </div>
-
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Date</th>
-              <th>Facility</th>
-              <th>Type</th>
-              <th>Consumption (kWh)</th>
-              <th>Amount (KSh)</th>
-              <th>Action</th>
-            </tr>
-          </thead>
-          <tbody id="recordsBody">
-            <tr>
-              <td colspan="6" class="empty-state">No electricity entries saved yet.</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-  </main>
-
-  <script src="app.js"></script>
-</body>
-</html> this is thehtml now give the solution to makethe intelligence engine
+        
