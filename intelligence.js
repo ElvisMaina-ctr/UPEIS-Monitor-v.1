@@ -210,5 +210,3 @@ const UPEISIntelligence = (() => {
 
   return { analyze };
 })();
-
-
